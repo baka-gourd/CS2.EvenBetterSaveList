@@ -1,3 +1,3 @@
-# 1.0.2
+# 1.1.0
 
-- Support game 1.5.2
+- Add delete toggle at rows

@@ -1,7 +1,9 @@
 {
-    "EvenBetterSaveList.Sort.Save": "存档",
-    "EvenBetterSaveList.Sort.CityName": "城市名称",
-    "Options.SECTION[EvenBetterSaveList.EvenBetterSaveList.Mod]": "更好的存档列表",
-    "Options.OPTION_DESCRIPTION[EvenBetterSaveList.EvenBetterSaveList.Mod.Setting.Enabled]": "启用",
-    "Options.OPTION[EvenBetterSaveList.EvenBetterSaveList.Mod.Setting.Enabled]": "启用"
+  "EvenBetterSaveList.Sort.Save": "存档",
+  "EvenBetterSaveList.Sort.CityName": "城市名称",
+  "Options.SECTION[EvenBetterSaveList.EvenBetterSaveList.Mod]": "更好的存档列表",
+  "Options.OPTION_DESCRIPTION[EvenBetterSaveList.EvenBetterSaveList.Mod.Setting.Enabled]": "启用",
+  "Options.OPTION[EvenBetterSaveList.EvenBetterSaveList.Mod.Setting.Enabled]": "启用",
+  "Options.OPTION_DESCRIPTION[EvenBetterSaveList.EvenBetterSaveList.Mod.Setting.UseAltToDelete]": "启用 Alt 删除",
+  "Options.OPTION[EvenBetterSaveList.EvenBetterSaveList.Mod.Setting.UseAltToDelete]": "启用 Alt 删除"
 }

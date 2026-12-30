@@ -1,7 +1,9 @@
 using Colossal;
 using Colossal.IO.AssetDatabase;
+
 using Game.Modding;
 using Game.Settings;
+
 using System.Collections.Generic;
 
 namespace EvenBetterSaveList
@@ -22,9 +24,11 @@ namespace EvenBetterSaveList
             IsCityListOrderingDesc = false;
             SaveListOrdering = 0;
             IsSaveListOrderingDesc = false;
+            UseAltToDelete = false;
         }
 
         public bool Enabled { get; set; }
+        public bool UseAltToDelete { get; set; }
 
         [SettingsUIHidden] public string SelectedCityName { get; set; }
 
@@ -52,6 +56,8 @@ namespace EvenBetterSaveList
                 {_mSetting.GetSettingsLocaleID(), "Even Better Save List"},
                 {_mSetting.GetOptionDescLocaleID(nameof(_mSetting.Enabled)), "Enable"},
                 {_mSetting.GetOptionLabelLocaleID(nameof(_mSetting.Enabled)), "Enable"},
+                {_mSetting.GetOptionDescLocaleID(nameof(_mSetting.UseAltToDelete)), "Use Alt key to toggle delete"},
+                {_mSetting.GetOptionLabelLocaleID(nameof(_mSetting.UseAltToDelete)), "Use Alt key to toggle delete"},
                 {"EvenBetterSaveList.Sort.CityName", "City Name "},
                 {"EvenBetterSaveList.Sort.Save", "Save "},
             };

@@ -5,8 +5,12 @@
     padding: 0.5em 0;
 }
 
-.deleteModeRow {
+.deleteModeRow,
+.deleteToggle {
     --deleteColor: oklch(70% 0.2 30);
+}
+
+.deleteModeRow {
     --deleteHoverColor: oklch(70% 0.2 30 / 0.5);
     --deleteActiveColor: oklch(70% 0.2 30 / 0.7);
     position: relative;
@@ -143,6 +147,22 @@
         padding-bottom: 4rem;
         text-transform: uppercase;
         color: var(--menuText2Normal);
+    }
+}
+
+.deleteToggle {
+    display: flex;
+    padding: 4rem;
+    margin-right: 8rem;
+    border-radius: 4rem;
+    color: var(--menuText2Normal);
+
+    &:hover {
+        background-color: var(--hoverColorNormal);
+    }
+
+    &[aria-pressed="true"] {
+        color: var(--deleteColor);
     }
 }
 

@@ -11,6 +11,7 @@ namespace EvenBetterSaveList
             base.OnCreate();
 
             AddUpdateBinding(new GetterValueBinding<bool>(Mod.Id, "enabled", () => Mod.Setting.Enabled));
+            AddUpdateBinding(new GetterValueBinding<bool>(Mod.Id, "altEnabled", () => Mod.Setting.UseAltToDelete));
 
             AddUpdateBinding(new GetterValueBinding<int>(Mod.Id, "saveListOrdering", () => Mod.Setting.SaveListOrdering));
             AddUpdateBinding(new GetterValueBinding<string>(Mod.Id, "selectedCityName", () => Mod.Setting.SelectedCityName));

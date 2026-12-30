@@ -37,6 +37,7 @@ const SORT_TYPES = {
 // #region Interop
 const saveList$ = bindValue<SaveInfo[]>("menu", "saves");
 const enabled$ = bindValue<boolean>(mod.id, "enabled");
+const altEnabled$ = bindValue<boolean>(mod.id, "altEnabled");
 
 const cityListOrdering$ = bindValue<number>(mod.id, "cityListOrdering");
 const setCityListOrdering = (i: number) => trigger(mod.id, "setCityListOrdering", i);
@@ -356,6 +357,8 @@ const SaveRow = memo<{
 SaveRow.displayName = "SaveRow";
 
 const SortingControls = memo<{
+    isDeleteMode: boolean;
+    onToggleDeleteMode: () => void;
     cityOrdering: number;
     saveOrdering: number;
     isCityListOrderingDesc: boolean;
@@ -364,6 +367,8 @@ const SortingControls = memo<{
     onSaveOrderingChange: (ordering: number) => void;
 }>(
     ({
+        isDeleteMode,
+        onToggleDeleteMode,
         cityOrdering,
         saveOrdering,
         isCityListOrderingDesc,
@@ -463,6 +468,15 @@ const SortingControls = memo<{
                             </svg>
                         )}
                     </div>
+                    <button
+                        type="button"
+                        className={styles.deleteToggle}
+                        aria-label={translate("Common.DELETE") ?? "Delete"}
+                        aria-pressed={isDeleteMode}
+                        onClick={onToggleDeleteMode}
+                    >
+                        <DeleteRounded width="32rem" height="32rem" aria-hidden="true" />
+                    </button>
                 </div>
             </div>
         );
@@ -531,33 +545,47 @@ const EvenBetterSaveListEnabled = (props: any) => {
 
     // expanded
     const [expandedCities, setExpandedCities] = useState<Set<string>>(new Set());
-    const [isAltPressed, setIsAltPressed] = useState(false);
+    // Keep manual activation independent of Alt release and focus changes.
+    const altEnabled = useValue(altEnabled$);
+    const [deleteSource, setDeleteSource] = useState<"button" | "alt" | null>(null);
+    const isDeleteMode = deleteSource === "button" || (altEnabled && deleteSource === "alt");
+    const toggleDeleteMode = useCallback(() => {
+        setDeleteSource((source) => (source ? null : "button"));
+    }, []);
 
     useEffect(() => {
+        if (!altEnabled) return;
+
+        // The game may report the Alt modifier without a matching key name.
+        let altHeld = false;
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.altKey) {
-                setIsAltPressed(true);
+            if (!altHeld && (event.altKey || event.key === "Alt")) {
+                altHeld = true;
+                setDeleteSource((source) => source ?? "alt");
             }
+        };
+
+        // Release only the mode started by this shortcut.
+        const releaseAlt = () => {
+            if (!altHeld) return;
+            altHeld = false;
+            setDeleteSource((source) => (source === "alt" ? null : source));
         };
         const handleKeyUp = (event: KeyboardEvent) => {
-            if (!event.altKey || event.key === "Alt") {
-                setIsAltPressed(false);
-            }
-        };
-        const handleBlur = () => {
-            setIsAltPressed(false);
+            if (!event.altKey || event.key === "Alt") releaseAlt();
         };
 
         window.addEventListener("keydown", handleKeyDown);
         window.addEventListener("keyup", handleKeyUp);
-        window.addEventListener("blur", handleBlur);
+        window.addEventListener("blur", releaseAlt);
 
         return () => {
             window.removeEventListener("keydown", handleKeyDown);
             window.removeEventListener("keyup", handleKeyUp);
-            window.removeEventListener("blur", handleBlur);
+            window.removeEventListener("blur", releaseAlt);
+            releaseAlt();
         };
-    }, []);
+    }, [altEnabled]);
 
     // expand selected at first
     useEffect(() => {
@@ -634,9 +662,9 @@ const EvenBetterSaveListEnabled = (props: any) => {
                         key={`save-${row.save.id}`}
                         save={row.save}
                         isSelected={selectedSave === row.save.id}
-                        isDeleteMode={isAltPressed && !row.save.isReadonly}
+                        isDeleteMode={isDeleteMode && !row.save.isReadonly}
                         onSelect={
-                            isAltPressed && !row.save.isReadonly ? handleDeleteSave : onSelectSave
+                            isDeleteMode && !row.save.isReadonly ? handleDeleteSave : onSelectSave
                         }
                         onDoubleClick={onDoubleClick}
                     />
@@ -648,7 +676,7 @@ const EvenBetterSaveListEnabled = (props: any) => {
             expandedCities,
             toggleCity,
             selectedSave,
-            isAltPressed,
+            isDeleteMode,
             onSelectSave,
             handleDeleteSave,
             onDoubleClick,
@@ -666,6 +694,8 @@ const EvenBetterSaveListEnabled = (props: any) => {
             ))}
 
             <SortingControls
+                isDeleteMode={isDeleteMode}
+                onToggleDeleteMode={toggleDeleteMode}
                 cityOrdering={cityListOrdering}
                 saveOrdering={saveListOrdering}
                 isCityListOrderingDesc={isCityListOrderingDesc}
