@@ -396,8 +396,8 @@ const SortingControls = memo<{
                         {isCityListOrderingDesc ? (
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                width="32"
-                                height="32"
+                                width="24rem"
+                                height="24rem"
                                 viewBox="0 0 16 16"
                             >
                                 <path
@@ -410,8 +410,8 @@ const SortingControls = memo<{
                         ) : (
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                width="32"
-                                height="32"
+                                width="24rem"
+                                height="24rem"
                                 viewBox="0 0 16 16"
                             >
                                 <path
@@ -441,8 +441,8 @@ const SortingControls = memo<{
                         {isSaveListOrderingDesc ? (
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                width="32"
-                                height="32"
+                                width="24rem"
+                                height="24rem"
                                 viewBox="0 0 16 16"
                             >
                                 <path
@@ -455,8 +455,8 @@ const SortingControls = memo<{
                         ) : (
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                width="32"
-                                height="32"
+                                width="24rem"
+                                height="24rem"
                                 viewBox="0 0 16 16"
                             >
                                 <path
@@ -475,7 +475,7 @@ const SortingControls = memo<{
                         aria-pressed={isDeleteMode}
                         onClick={onToggleDeleteMode}
                     >
-                        <DeleteRounded width="32rem" height="32rem" aria-hidden="true" />
+                        <DeleteRounded width="24rem" height="24rem" aria-hidden="true" />
                     </button>
                 </div>
             </div>
@@ -489,8 +489,9 @@ const EvenBetterSaveListEnabled = (props: any) => {
     const { onSelectSave, selectedSave, onDoubleClick } = props;
     const saveList = useValue(saveList$);
 
-    const [missingPrerequisitesMap, setMissingPrerequisitesMap] =
-        useState<MissingPrerequisitesMap>(() => new Map());
+    const [missingPrerequisitesMap, setMissingPrerequisitesMap] = useState<MissingPrerequisitesMap>(
+        () => new Map(),
+    );
 
     const handleMissingPrerequisitesChange = useCallback(
         (saveId: string, missingPrerequisites: any[]) => {
@@ -704,7 +705,7 @@ const EvenBetterSaveListEnabled = (props: any) => {
                 onSaveOrderingChange={handleSaveOrderingChange}
             />
 
-            <div>
+            <div className={styles.listContainer}>
                 <VirtualList
                     direction="vertical"
                     className={saveListClasses.scrollable}

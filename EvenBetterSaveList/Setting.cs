@@ -16,6 +16,14 @@ namespace EvenBetterSaveList
             SetDefaults();
         }
 
+        public override async void ApplyAndSave()
+        {
+            Apply();
+            // SaveSpecificSetting(GetType().Name) stops at the first loaded mod whose settings class
+            // is named "Setting", while keeping the class name preserves existing localization keys.
+            await AssetDatabase.global.SaveAllSettings();
+        }
+
         public sealed override void SetDefaults()
         {
             Enabled = true;
