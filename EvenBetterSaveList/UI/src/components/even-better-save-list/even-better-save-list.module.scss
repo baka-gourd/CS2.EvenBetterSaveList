@@ -115,11 +115,10 @@
     position: relative;
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
     flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
-    padding: 8rem 12rem;
+    padding: 10rem 12rem;
     gap: 8rem;
 
     &::after {
@@ -140,13 +139,20 @@
     padding: 4rem 0 !important;
     min-width: 0;
     flex-shrink: 1;
+
+    > div:first-child {
+        margin-right: 6rem !important;
+    }
+
+    button {
+        padding: 4rem 8rem !important;
+    }
 }
 
 .betterHeader {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 6rem;
     min-width: 0;
     flex-shrink: 1;
 
@@ -165,6 +171,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    margin-left: 4rem;
     padding: 4rem;
     border-radius: 4rem;
     color: var(--menuText2Normal);
@@ -183,6 +190,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    margin-left: 4rem;
     padding: 4rem;
     color: var(--menuText2Normal);
     border-radius: 4rem;
