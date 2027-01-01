@@ -112,11 +112,15 @@
 }
 
 .sortingControls {
+    position: relative;
     display: flex;
     flex-direction: row;
-    padding: 0.5rem 0;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    align-items: center;
     justify-content: space-between;
-    padding-bottom: var(--stroke2);
+    padding: 8rem 12rem;
+    gap: 8rem;
 
     &::after {
         content: "";
@@ -132,28 +136,36 @@
 
 .vanillaHeader {
     border-bottom-style: none !important;
-    margin-left: 0 !important;
+    margin: 0 !important;
+    padding: 4rem 0 !important;
+    min-width: 0;
+    flex-shrink: 1;
 }
 
 .betterHeader {
     display: flex;
     flex-direction: row;
-    margin-left: 16rem;
-    margin-right: 8rem;
     align-items: center;
+    gap: 6rem;
+    min-width: 0;
+    flex-shrink: 1;
+
     > .headerLabel {
         margin-right: 0;
         padding-top: 4rem;
         padding-bottom: 4rem;
         text-transform: uppercase;
+        white-space: nowrap;
         color: var(--menuText2Normal);
     }
 }
 
 .deleteToggle {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     padding: 4rem;
-    margin-right: 8rem;
     border-radius: 4rem;
     color: var(--menuText2Normal);
 
@@ -167,12 +179,13 @@
 }
 
 .sortButton {
-    margin-top: 16rem;
-    margin-bottom: 16rem;
-    margin-right: 8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     padding: 4rem;
     color: var(--menuText2Normal);
-    border-radius: 4rem 4rem;
+    border-radius: 4rem;
 
     &:hover {
         background-color: var(--hoverColorNormal);
@@ -192,9 +205,10 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+}
 
-    > div {
-        flex: 1;
-        overflow: hidden;
-    }
+.listContainer {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
 }
